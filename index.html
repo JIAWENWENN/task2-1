@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinar Harian News Portal - Wireframe</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        /* Annotation Arrow Styles */
+        .annotation {
+            position: absolute;
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .arrow {
+            width: 0;
+            height: 0;
+            border-left: 8px solid transparent;
+            border-right: 8px solid transparent;
+            border-top: 12px solid #666;
+            position: relative;
+        }
+
+        .arrow-line {
+            width: 2px;
+            height: 30px;
+            background-color: #666;
+            margin: 0 auto;
+        }
+
+        .annotation-label {
+            background-color: #666;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            white-space: nowrap;
+            margin-top: 5px;
+            text-align: center;
+        }
+
+        /* Header Styles */
+        .top-banner {
+            background-color: #e0e0e0;
+            padding: 8px 0;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .top-banner-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .newsletter-text {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .date-text {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .auth-btn {
+            padding: 6px 12px;
+            border: 1px solid #999;
+            background-color: #f0f0f0;
+            color: #333;
+            text-decoration: none;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        .auth-btn:hover {
+            background-color: #ddd;
+        }
+
+        /* Main Header */
+        .main-header {
+            background-color: white;
+            border-bottom: 2px solid #ccc;
+            padding: 15px 0;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            border: 2px solid #666;
+            padding: 10px 20px;
+            background-color: #f8f8f8;
+        }
+
+        .main-nav {
+            display: flex;
+            gap: 25px;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            padding: 8px 0;
+            border-bottom: 2px solid transparent;
+        }
+
+        .main-nav a:hover {
+            border-bottom-color: #666;
+        }
+
+        /* Secondary Navigation */
+        .secondary-nav {
+            background-color: #f0f0f0;
+            padding: 12px 0;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .secondary-nav-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .secondary-nav ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        .secondary-nav a {
+            text-decoration: none;
+            color: #333;
+            font-size: 14px;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .secondary-nav a:hover {
+            background-color: #ddd;
+        }
+
+        /* Main Layout */
+        .main-container {
+            max-width: 1200px;
+            margin: 20px auto;
+            display: grid;
+            grid-template-columns: 250px 1fr 300px;
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        /* Sidebar Styles */
+        .sidebar {
+            background-color: white;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .ad-section {
+            background-color: #f8f8f8;
+            border: 2px dashed #ccc;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Main Content */
+        .main-content {
+            background-color: white;
+            padding: 20px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        .featured-story {
+            margin-bottom: 30px;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .featured-image {
+            width: 100%;
+            height: 300px;
+            background-color: #e0e0e0;
+            border: 2px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        .featured-headline {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .article-preview {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .article-meta {
+            font-size: 12px;
+            color: #999;
+            display: flex;
+            gap: 15px;
+        }
+
+        /* News Sections */
+        .news-section {
+            margin-bottom: 25px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            border-bottom: 2px solid #666;
+            padding-bottom: 8px;
+            margin-bottom: 15px;
+        }
+
+        .news-item {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .news-thumbnail {
+            width: 100px;
+            height: 70px;
+            background-color: #e0e0e0;
+            border: 1px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            color: #666;
+            flex-shrink: 0;
+        }
+
+        .news-content h3 {
+            font-size: 14px;
+            color: #333;
+            margin-bottom: 5px;
+            line-height: 1.3;
+        }
+
+        .news-content p {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+
+        /* Right Sidebar */
+        .popular-section {
+            background-color: white;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .popular-item {
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .popular-item:last-child {
+            border-bottom: none;
+        }
+
+        .popular-item h4 {
+            font-size: 13px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .popular-meta {
+            font-size: 11px;
+            color: #999;
+        }
+
+        /* Newsletter Section */
+        .newsletter-section {
+            background-color: #f0f0f0;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .newsletter-section h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+
+        .newsletter-input {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+
+        .newsletter-btn {
+            background-color: #666;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .newsletter-btn:hover {
+            background-color: #555;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #333;
+            color: white;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .footer-section h4 {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 8px;
+        }
+
+        .footer-section a {
+            color: #ccc;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-section a:hover {
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .main-nav {
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+            
+            .secondary-nav ul {
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Annotations -->
+    <div class="annotation" style="top: 10px; left: 50px;">
+        <div class="arrow-line"></div>
+        <div class="arrow"></div>
+        <div class="annotation-label">TOP BANNER</div>
+    </div>
+
+    <div class="annotation" style="top: 80px; left: 200px;">
+        <div class="arrow-line"></div>
+        <div class="arrow"></div>
+        <div class="annotation-label">MAIN HEADER</div>
+    </div>
+
+    <div class="annotation" style="top: 140px; left: 400px;">
+        <div class="arrow-line"></div>
+        <div class="arrow"></div>
+        <div class="annotation-label">NAVIGATION</div>
+    </div>
+
+    <div class="annotation" style="top: 220px; left: 100px;">
+        <div class="arrow-line"></div>
+        <div class="arrow"></div>
+        <div class="annotation-label">LEFT SIDEBAR</div>
+    </div>
+
+    <div class="annotation" style="top: 220px; left: 500px;">
+        <div class="arrow-line"></div>
+        <div class="arrow"></div>
+        <div class="annotation-label">MAIN CONTENT</div>
+    </div>
+
+    <div class="annotation" style="top: 220px; right: 100px;">
+        <div class="arrow-line"></div>
+        <div class="arrow"></div>
+        <div class="annotation-label">RIGHT SIDEBAR</div>
+    </div>
+
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <div class="top-banner-content">
+            <span class="newsletter-text">Dapatkan Newsletter Percuma</span>
+            <span class="date-text">Selasa | 07 Oktober 2025</span>
+            <div class="auth-buttons">
+                <a href="#" class="auth-btn">Log Masuk</a>
+                <a href="#" class="auth-btn">Daftar</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Header -->
+    <header class="main-header">
+        <div class="header-content">
+            <div class="logo">LOGO</div>
+            <nav class="main-nav">
+                <a href="#">PRU</a>
+                <a href="#">Sinar Daily</a>
+                <a href="#">SinarPlus</a>
+                <a href="#">Sinar Bestari</a>
+                <a href="#">E-Paper</a>
+                <a href="#">Langgan</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Secondary Navigation -->
+    <nav class="secondary-nav">
+        <div class="secondary-nav-content">
+            <ul>
+                <li><a href="#">Utama</a></li>
+                <li><a href="#">Terkini</a></li>
+                <li><a href="#">Berita</a></li>
+                <li><a href="#">Suara Sinar</a></li>
+                <li><a href="#">Sinar Islam</a></li>
+                <li><a href="#">Podcast</a></li>
+                <li><a href="#">Khas</a></li>
+                <li><a href="#">Video</a></li>
+                <li><a href="#">Berita Premium</a></li>
+                <li><a href="#">Untuk Anda</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="ad-section">
+                <strong>- Iklan -</strong><br>
+                Advertisement Placeholder
+            </div>
+            <div class="ad-section">
+                <strong>- Iklan -</strong><br>
+                Advertisement Placeholder
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Featured Story -->
+            <article class="featured-story">
+                <div class="featured-image">IMG</div>
+                <h1 class="featured-headline">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua</h1>
+                <p class="article-preview">Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat...</p>
+                <div class="article-meta">
+                    <span>2 jam lalu</span>
+                    <span>Politik</span>
+                    <span>Oleh: John Doe</span>
+                </div>
+            </article>
+
+            <!-- Latest News Section -->
+            <section class="news-section">
+                <h2 class="section-title">Terkini</h2>
+                <article class="news-item">
+                    <div class="news-thumbnail">IMG</div>
+                    <div class="news-content">
+                        <h3>Lorem ipsum dolor sit amet consectetur adipiscing elit</h3>
+                        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor...</p>
+                        <div class="article-meta">
+                            <span>3 jam lalu</span>
+                            <span>Nasional</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-item">
+                    <div class="news-thumbnail">IMG</div>
+                    <div class="news-content">
+                        <h3>Sed ut perspiciatis unde omnis iste natus error</h3>
+                        <p>Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium...</p>
+                        <div class="article-meta">
+                            <span>4 jam lalu</span>
+                            <span>Ekonomi</span>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="news-item">
+                    <div class="news-thumbnail">IMG</div>
+                    <div class="news-content">
+                        <h3>At vero eos et accusamus et iusto odio dignissimos</h3>
+                        <p>At vero eos et accusamus et iusto odio dignissimos ducimus qui blanditiis...</p>
+                        <div class="article-meta">
+                            <span>5 jam lalu</span>
+                            <span>Sukan</span>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Video Section -->
+            <section class="news-section">
+                <h2 class="section-title">Video</h2>
+                <article class="news-item">
+                    <div class="news-thumbnail">IMG</div>
+                    <div class="news-content">
+                        <h3>Ut enim ad minima veniam quis nostrum exercitationem</h3>
+                        <p>Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis...</p>
+                        <div class="article-meta">
+                            <span>6 jam lalu</span>
+                            <span>Video</span>
+                        </div>
+                    </div>
+                </article>
+            </section>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="sidebar">
+            <!-- Popular Section -->
+            <div class="popular-section">
+                <h3 class="section-title">Popular</h3>
+                <article class="popular-item">
+                    <h4>Lorem ipsum dolor sit amet consectetur</h4>
+                    <div class="popular-meta">2 jam lalu | Politik</div>
+                </article>
+                <article class="popular-item">
+                    <h4>Sed do eiusmod tempor incididunt ut labore</h4>
+                    <div class="popular-meta">3 jam lalu | Nasional</div>
+                </article>
+                <article class="popular-item">
+                    <h4>Ut enim ad minim veniam quis nostrud</h4>
+                    <div class="popular-meta">4 jam lalu | Ekonomi</div>
+                </article>
+                <article class="popular-item">
+                    <h4>Duis aute irure dolor in reprehenderit</h4>
+                    <div class="popular-meta">5 jam lalu | Sukan</div>
+                </article>
+            </div>
+
+            <!-- Newsletter Section -->
+            <div class="newsletter-section">
+                <h3>Newsletter</h3>
+                <p>Lorem ipsum dolor sit amet</p>
+                <input type="email" class="newsletter-input" placeholder="Email address">
+                <button class="newsletter-btn">Subscribe</button>
+            </div>
+
+            <!-- Advertisement -->
+            <div class="ad-section">
+                <strong>- Iklan -</strong><br>
+                Advertisement Placeholder
+            </div>
+        </aside>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Berita</h4>
+                <ul>
+                    <li><a href="#">Nasional</a></li>
+                    <li><a href="#">Politik</a></li>
+                    <li><a href="#">Ekonomi</a></li>
+                    <li><a href="#">Dunia</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Sukan</h4>
+                <ul>
+                    <li><a href="#">Bola Sepak</a></li>
+                    <li><a href="#">Badminton</a></li>
+                    <li><a href="#">Formula 1</a></li>
+                    <li><a href="#">Lain-lain</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Hiburan</h4>
+                <ul>
+                    <li><a href="#">Artis</a></li>
+                    <li><a href="#">Filem</a></li>
+                    <li><a href="#">Muzik</a></li>
+                    <li><a href="#">Gosip</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Hubungi Kami</h4>
+                <ul>
+                    <li><a href="#">Email</a></li>
+                    <li><a href="#">Telefon</a></li>
+                    <li><a href="#">Alamat</a></li>
+                    <li><a href="#">Media Sosial</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
